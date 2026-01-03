@@ -1,0 +1,56 @@
+<main class="card" aria-labelledby="titulo">
+  <h1 id="titulo">Formulário de Cadastro</h1>
+
+  <form (ngSubmit)="onSubmit()" #f="ngForm" novalidate>
+    <div class="field">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="nome" [(ngModel)]="nome" placeholder="Seu nome" required>
+    </div>
+
+    <div class="field">
+      <label for="sobrenome">Sobrenome</label>
+      <input type="text" id="sobrenome" name="sobrenome" [(ngModel)]="sobrenome" placeholder="Seu sobrenome">
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" [(ngModel)]="email" placeholder="seu@exemplo.com" required>
+    </div>
+
+    <fieldset class="field">
+      <legend>Gênero</legend>
+      <label><input type="radio" name="genero" [(ngModel)]="genero" value="m"> Masculino</label>
+      <label><input type="radio" name="genero" [(ngModel)]="genero" value="f"> Feminino</label>
+      <label><input type="radio" name="genero" [(ngModel)]="genero" value="o"> Outro</label>
+    </fieldset>
+
+    <div class="field">
+      <label for="senha">Senha <span aria-hidden="true">*</span></label>
+      <input type="password" id="senha" name="senha" [(ngModel)]="senha" minlength="6" required (input)="serverMessage=''; evaluatePassword(senha)">
+      <div class="password-toggle"><label><input type="checkbox" id="showPwd" (change)="$event.target.checked ? (document.getElementById('senha') as HTMLInputElement).type='text' : (document.getElementById('senha') as HTMLInputElement).type='password'"> Mostrar senha</label></div>
+
+      <div class="strength-meter">
+        <progress class="pwd" [value]="pwdScore" max="4"></progress>
+        <div class="strength-label">{{ evaluatePassword(senha) }}</div>
+      </div>
+
+    </div>
+
+    <div class="field">
+      <label for="confirmSenha">Confirmar senha</label>
+      <input type="password" id="confirmSenha" name="confirmSenha" [(ngModel)]="confirmSenha" required>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Cadastrar</button>
+      <button type="button" (click)="nome='';sobrenome='';email='';senha='';confirmSenha='';genero='';pwdScore=0;serverMessage='';">Limpar</button>
+    </div>
+
+    <div [class]="'server-message ' + (serverMessageClass || '')" role="status" aria-live="polite">{{ serverMessage }}</div>
+  </form>
+
+  <div class="help-links">
+    <p><a href="/login">Já possui uma conta? Faça login aqui.</a></p>
+    <p><a href="/help">Precisa de ajuda?</a></p>
+  </div>
+</main>

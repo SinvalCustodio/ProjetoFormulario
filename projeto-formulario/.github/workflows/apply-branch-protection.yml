@@ -1,0 +1,61 @@
+name: Apply Branch Protection
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apply-protection:
+    name: Apply Branch Protection (main)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check GH_ADMIN_PAT secret
+        run: |
+          if [ -z "${{ secrets.GH_ADMIN_PAT }}" ]; then
+            echo "Secret GH_ADMIN_PAT is not set. Create a PAT with 'repo' scope and add it to repository secrets as GH_ADMIN_PAT.";
+            exit 1;
+          fi
+
+      - name: Apply branch protection using GitHub API
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GH_ADMIN_PAT }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const branch = 'main';
+
+            await github.rest.repos.updateBranchProtection({
+              owner,
+              repo,
+              branch,
+              required_status_checks: {
+                strict: true,
+                contexts: [
+                  'CI — Unit and E2E tests',
+                  'Build and Publish Docker image'
+                ]
+              },
+              enforce_admins: true,
+              required_pull_request_reviews: {
+                dismissal_restrictions: {},
+                dismiss_stale_reviews: true,
+                require_code_owner_reviews: false,
+                required_approving_review_count: 1
+              },
+              restrictions: null,
+              required_linear_history: true,
+              allow_force_pushes: false,
+              allow_deletions: false
+            });
+
+      - name: Confirm protection applied
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GH_ADMIN_PAT }}
+          script: |
+            const { data } = await github.rest.repos.getBranchProtection({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              branch: 'main'
+            });
+            console.log('Branch protection:', JSON.stringify(data, null, 2));

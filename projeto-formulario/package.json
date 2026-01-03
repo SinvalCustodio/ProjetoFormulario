@@ -1,0 +1,47 @@
+{
+  "name": "projeto-formulario",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --open",
+    "start:server": "node server-example.js",
+    "build": "ng build",
+    "test": "ng test -- --watch=false --browsers=ChromeHeadless",
+    "lint": "ng lint",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
+  },
+  "dependencies": {
+    "@angular/animations": "^16.2.0",
+    "@angular/common": "^16.2.0",
+    "@angular/compiler": "^16.2.0",
+    "@angular/core": "^16.2.0",
+    "@angular/forms": "^16.2.0",
+    "@angular/platform-browser": "^16.2.0",
+    "@angular/platform-browser-dynamic": "^16.2.0",
+    "express": "^4.18.2",
+    "helmet": "^6.0.0",
+    "express-rate-limit": "^6.7.0",
+    "express-validator": "^7.0.1",
+    "bcrypt": "^5.1.0",
+    "zxcvbn": "^4.4.2",
+    "rxjs": "~7.8.0",
+    "zone.js": "~0.12.0"
+  },
+
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^16.2.0",
+    "@angular/cli": "^16.2.0",
+    "@angular/compiler-cli": "^16.2.0",
+    "typescript": "~5.1.6",
+    "jasmine-core": "~4.5.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.1.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.0.0",
+    "@types/jasmine": "~4.3.0",
+    "cypress": "^12.0.0"
+  }
+}

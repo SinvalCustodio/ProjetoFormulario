@@ -1,0 +1,112 @@
+/* Configurações Globais e Cores */
+:root {
+    --primary: #5b8cff;
+    --secondary: #6bd3c9;
+    --bg-card: #ffffff;
+    --bg-page: #f0f2f5;
+    --text: #333;
+    --error: #ff4d4d;
+    --border: #ddd;
+}
+
+/* Estilo do Modo Escuro (Dark Mode) */
+body.dark-theme {
+    --bg-card: #1e1e1e;
+    --bg-page: #121212;
+    --text: #f0f0f0;
+    --border: #444;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    transition: background 0.3s;
+}
+
+/* O "Card" do Formulário */
+.card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 100%;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Grid do Formulário (2 colunas) */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.full { grid-column: span 2; } /* Campos que ocupam a linha toda */
+
+/* Inputs Modernos */
+.input-wrap {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+input[type="text"], input[type="email"], input[type="password"] {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(91, 140, 255, 0.2);
+}
+
+/* Botões */
+.actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    flex: 1;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Mensagens de Erro */
+.error {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    min-height: 1em;
+}
+
+.hint { font-size: 0.75rem; color: #888; margin-bottom: 5px; }
